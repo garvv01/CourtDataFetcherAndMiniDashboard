@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Requested Data</title>
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Order Link</th>
+            <th>VS</th>
+            <th>Info</th>
+        </tr>
+        {% for case in cases %}
+        <tr>
+            <td>{{ case.id }}</td>
+            <td><a href="{{ case.order_link }}" target="_blank">Case PDF</a></td>
+            <td>{{ case.vs }}</td>
+            <td>{{ case.info }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="{{ url_for('search') }}">Search</a>
+</body>
+</html>
